@@ -1,0 +1,58 @@
+# Options Backtesting Configuration
+
+# Data Settings
+data:
+  default_symbol: "AAPL"
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  risk_free_rate: 0.05
+  data_source: "yfinance"
+
+# Trading Parameters
+trading:
+  initial_capital: 100000
+  commission_per_contract: 1.0
+  commission_per_share: 0.01
+  margin_requirement: 0.2
+  min_option_price: 0.05
+  max_option_price: 50.0
+
+# Strategy Parameters
+strategies:
+  covered_call:
+    strike_selection: "otm" # otm, atm, itm
+    otm_percentage: 0.05 # 5% out of the money
+    dte_range: [30, 45] # days to expiration range
+
+  protective_put:
+    strike_selection: "otm"
+    otm_percentage: 0.05
+    dte_range: [30, 60]
+
+  straddle:
+    strike_selection: "atm"
+    dte_range: [30, 45]
+    volatility_threshold: 0.25
+
+# Risk Management
+risk:
+  max_position_size: 0.1 # 10% of portfolio per position
+  stop_loss: 0.5 # 50% stop loss
+  profit_target: 2.0 # 200% profit target
+  max_drawdown_limit: 0.2 # 20% max drawdown
+
+# Backtesting Settings
+backtesting:
+  rebalance_frequency: "weekly" # daily, weekly, monthly
+  lookback_period: 252 # days for volatility calculation
+  monte_carlo_simulations: 1000
+  confidence_levels: [0.95, 0.99]
+
+# Visualization Settings
+visualization:
+  figure_size: [12, 8]
+  style: "seaborn"
+  color_palette: "Set2"
+  save_plots: true
+  plot_directory: "plots/"
+
